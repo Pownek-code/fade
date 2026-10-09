@@ -15,6 +15,8 @@ Early design. Nothing is built yet. See:
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the core technical ideas
 - [docs/LEARNING.md](docs/LEARNING.md) — the learning roadmap this project follows
 - [docs/adr/](docs/adr/) — architecture decision records
+  - [0001 — Record architecture decisions](docs/adr/0001-record-architecture-decisions.md)
+  - [0002 — Use a monorepo](docs/adr/0002-monorepo.md)
 
 ## How this project is built
 
