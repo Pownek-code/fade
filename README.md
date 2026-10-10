@@ -11,12 +11,16 @@ Save a video and point at 3:00–5:00. Highlight one paragraph of an article. Ma
 Early design. Nothing is built yet. See:
 
 - [docs/VISION.md](docs/VISION.md) — what Fade is and why
-- [docs/FEATURES.md](docs/FEATURES.md) — the feature backlog ("feats")
+- [docs/ROADMAP.md](docs/ROADMAP.md) — milestones M0–M9 and the stack
+- [docs/FEATURES.md](docs/FEATURES.md) — the feature backlog ("feats"), built after the foundation
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — the core technical ideas
 - [docs/LEARNING.md](docs/LEARNING.md) — the learning roadmap this project follows
 - [docs/adr/](docs/adr/) — architecture decision records
   - [0001 — Record architecture decisions](docs/adr/0001-record-architecture-decisions.md)
   - [0002 — Use a monorepo](docs/adr/0002-monorepo.md)
+  - [0003 — Next.js + TypeScript frontend](docs/adr/0003-frontend-nextjs.md)
+  - [0004 — Java 21 + Spring Boot backend](docs/adr/0004-backend-java-spring-boot.md)
+  - [0005 — PostgreSQL database](docs/adr/0005-database-postgresql.md)
 
 ## How this project is built
 

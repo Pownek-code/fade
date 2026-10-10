@@ -9,6 +9,10 @@ The owner is a software engineer using Fade to learn production engineering end 
 - After a piece of work, explain what was done and what to take away from it.
 - Reference the matching section of `docs/LEARNING.md` when a concept comes up.
 
+## Stack
+
+Next.js + TypeScript (`apps/web`), Java 21 + Spring Boot with Gradle (`apps/api`), PostgreSQL with Flyway. Milestones in `docs/ROADMAP.md`. Spring is full of annotations that hide mechanisms: explain what each one does underneath before relying on it.
+
 ## Workflow
 
 - One GitHub issue per branch: `feat/N-...`, `fix/N-...`, `chore/N-...`, `docs/N-...`, `perf/N-...`; PR body says `Closes #N`.
@@ -17,4 +21,4 @@ The owner is a software engineer using Fade to learn production engineering end 
 
 ## Key docs
 
-- `docs/VISION.md`, `docs/FEATURES.md` (feats, with brainstorm IDs), `docs/ARCHITECTURE.md`, `docs/LEARNING.md`
+- `docs/VISION.md`, `docs/ROADMAP.md`, `docs/FEATURES.md` (feats, with brainstorm IDs), `docs/ARCHITECTURE.md`, `docs/LEARNING.md`

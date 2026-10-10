@@ -1,6 +1,6 @@
 # Feature backlog ("feats")
 
-Numbers are the original brainstorm IDs, kept so we can refer to them. Nothing here is committed scope yet; each feat becomes GitHub issues when we pick it up.
+These come **after** the foundation milestones in [ROADMAP.md](ROADMAP.md). Numbers are the original brainstorm IDs, kept so we can refer to them. Nothing here is committed scope yet; each feat becomes GitHub issues when we pick it up.
 
 ## Core primitive
 
