@@ -1,6 +1,6 @@
 # Architecture — core ideas
 
-Technology choices are deliberately **not** made here; each one gets an ADR in [adr/](adr/) when we need it. This file describes the concepts the system is built around.
+Technology choices live in ADRs ([adr/](adr/)); the stack is summarised in [ROADMAP.md](ROADMAP.md). This file describes the concepts the **feats** are built around. The foundation (accounts, profiles, notes, saving, search, sharing — milestones M0–M9) comes first; anchors and events arrive after it.
 
 ## Two primitives
 
@@ -41,7 +41,7 @@ An append-only log. Nothing is overwritten. Features are queries over the log (t
 - **Capture is a pipeline**: save → extract → snapshot → enrich → apply intent rules, run in background jobs.
 - **Embeds** are served per platform: Open Graph meta for crawlers (quote cards, timestamped video), native apps (Slack/Discord) for interactive actions. Private anchors never leak through previews.
 
-## First spikes
+## Spikes for when the feats start
 
 1. **Anchor spike** — anchors on an article, a YouTube video and a GitHub file; edit the article and prove re-anchoring works.
 2. **Embed spike** — paste an anchor link in Discord, get a quote card and a YouTube preview that plays from the timestamp.

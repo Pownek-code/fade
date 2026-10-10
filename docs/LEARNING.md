@@ -4,6 +4,8 @@ Fade is also a way to learn production software engineering end to end. The rule
 
 Check a box when you can explain it to someone else without notes.
 
+Phases are grouped by topic; [ROADMAP.md](ROADMAP.md) says which milestone needs which. The backend is Java 21 + Spring Boot, so Phase 1 also covers Java itself, Spring's dependency injection and JPA.
+
 ## Phase 0 — Engineering foundations
 Build: repo structure, branch + PR workflow, ADRs, CI that runs lint and tests.
 - [ ] Git beyond basics: branches, rebase vs merge, conventional commits
@@ -11,15 +13,18 @@ Build: repo structure, branch + PR workflow, ADRs, CI that runs lint and tests.
 - [ ] Monorepo vs multiple repos — trade-offs
 - [ ] Writing an ADR: context, decision, consequences
 
-## Phase 1 — Backend & database core (anchors + events)
-Build: API for items, anchors, events; database schema and migrations; auth.
+## Phase 1 — Backend & database core
+Build: API for accounts, profiles and notes; database schema and migrations; auth.
+- [ ] Java 21 essentials: classes, records, interfaces, generics, exceptions, collections
+- [ ] Gradle: tasks, dependencies, the wrapper
+- [ ] Spring Boot: dependency injection, beans, what auto-configuration does
+- [ ] JPA/Hibernate: entities, the persistence context, lazy loading, N+1 queries
 - [ ] How HTTP works: methods, status codes, headers, idempotency
 - [ ] REST API design (and when not to use REST)
 - [ ] Relational modeling: tables, keys, normalization, JSON columns
 - [ ] Indexes: what they are, how a B-tree lookup works, how to read a query plan
 - [ ] Transactions and isolation levels
 - [ ] Migrations: changing a schema without downtime
-- [ ] Append-only / event-log design
 - [ ] Authentication vs authorization; sessions vs tokens; OAuth
 - [ ] Testing pyramid: unit, integration, end-to-end
 
@@ -77,5 +82,6 @@ Build: web app for anchors and notes; extension that captures from the page you'
 - [ ] Scaling: load balancing, read replicas, sharding, queues as buffers
 
 ## Phase 9 — Later feats
+- [ ] Append-only / event-log design (anchors, events)
 - [ ] Version control for documents (snapshots, diffs, CRDTs)
 - [ ] RAG over anchors (chunking, hybrid search, citations)
