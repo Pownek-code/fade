@@ -73,6 +73,8 @@ Build: web app for anchors and notes; extension that captures from the page you'
 - [ ] Permission checks on public preview endpoints
 
 ## Phase 8 — Production & cloud
+- [ ] Reverse proxies (nginx): routing, TLS termination, forwarded headers, buffering
+- [ ] TLS certificates and ACME (Let's Encrypt, certbot, renewal)
 - [ ] Cloud fundamentals: regions, VPCs, managed services, IAM
 - [ ] Infrastructure as code (Terraform or similar)
 - [ ] Kubernetes: pods, deployments, services, ingress, config, autoscaling
