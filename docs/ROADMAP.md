@@ -11,6 +11,7 @@ Each milestone ends with something **working that can be shown**, and introduces
 | Frontend | Next.js + TypeScript | [0003](adr/0003-frontend-nextjs.md) |
 | Backend | Java 21 + Spring Boot, Gradle | [0004](adr/0004-backend-java-spring-boot.md) |
 | Database | PostgreSQL, Flyway migrations | [0005](adr/0005-database-postgresql.md) |
+| Reverse proxy | nginx + certbot (Let's Encrypt), proposed — ADR in M1 | — |
 | Later | Redis, S3-compatible storage, Docker → Kubernetes, GitHub Actions, OpenTelemetry | — |
 
 ## Milestones
@@ -20,7 +21,7 @@ Each milestone ends with something **working that can be shown**, and introduces
 **Practices:** issue → branch → PR → merge, ADRs, conventional commits, CI checks, branch protection.
 
 ### M1 — Walking skeleton
-**Works:** a page that calls the API, which reads from the database — deployed live on a VPS with a domain and HTTPS.
+**Works:** a page that calls the API, which reads from the database — deployed live on a VPS with a domain and HTTPS, behind an **nginx** reverse proxy.
 **Practices:** API-first with OpenAPI, environments (local → staging → production), deploying from day one.
 
 ### M2 — Auth
