@@ -1,0 +1,15 @@
+# Normalise line endings so Windows/macOS/Linux contributors produce identical diffs
+* text=auto eol=lf
+
+# Scripts must keep LF or they break on Linux (e.g. inside Docker)
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Windows scripts need CRLF
+*.bat text eol=crlf
+
+# Binary files: never touch
+*.jar binary
+*.png binary
+*.jpg binary
+*.ico binary
