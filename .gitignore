@@ -19,3 +19,9 @@ coverage/
 
 # Gradle
 .gradle/
+
+# Eclipse / VS Code Java extension (per-developer IDE metadata)
+.classpath
+.project
+.settings/
+bin/
