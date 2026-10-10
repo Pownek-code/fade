@@ -22,6 +22,15 @@ Early design. Nothing is built yet. See:
   - [0004 — Java 21 + Spring Boot backend](docs/adr/0004-backend-java-spring-boot.md)
   - [0005 — PostgreSQL database](docs/adr/0005-database-postgresql.md)
 
+## Repository layout
+
+```
+fade/
+├── apps/       deployable programs (api, web, …)   → apps/README.md
+├── packages/   shared libraries                     → packages/README.md
+└── docs/       vision, roadmap, ADRs, learning
+```
+
 ## How this project is built
 
 Fade is meant to reach company-level production quality and doubles as a learning project. Every technology choice gets written down as an ADR (why we chose it, what we gave up), and every phase has concepts to understand before code gets written.
