@@ -1,0 +1,15 @@
+# Everything listed here is NOT sent to Docker when building the image.
+# Build outputs and caches: Docker rebuilds them itself.
+build/
+.gradle/
+
+# Editor files
+bin/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Not needed to build the app
+*.md
