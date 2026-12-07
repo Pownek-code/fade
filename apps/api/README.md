@@ -9,7 +9,7 @@ Run from `apps/api/`:
 | Command | What it does |
 |---|---|
 | `./gradlew test` | Compile and run all tests (needs Docker running: Testcontainers starts a real PostgreSQL) |
-| `./gradlew bootRun` | Start the API on http://localhost:8080 (needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, e.g. with `docker compose up db` running: `DB_URL=jdbc:postgresql://localhost:5432/fade DB_USERNAME=fade DB_PASSWORD=fade ./gradlew bootRun`) |
+| `./gradlew bootRun` | Start the API on http://localhost:8080. Needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` (see the root `.env.example`); with `docker compose up db` running: `DB_URL=jdbc:postgresql://localhost:5432/fade DB_USERNAME=fade DB_PASSWORD=<your .env password> SPRING_PROFILES_ACTIVE=local ./gradlew bootRun` |
 | `./gradlew build` | Tests + build a runnable jar in `build/libs/` |
 | `./gradlew exportOpenApi` | Regenerate the API contract `openapi.json` after changing an endpoint or a request/response record; commit it |
 
@@ -49,7 +49,9 @@ src/main/java/com/fade/api/
 ├── ping/                     one package per feature ("package by feature")
 └── waitlist/                 Controller (HTTP) → Service (rules) → Repository (SQL) → Entry (table)
 src/main/resources/
-├── application.yml           configuration
+├── application.yml           configuration shared by every environment (values come from env vars)
+├── application-local.yml     profile `local`: Swagger UI + SQL logging
+├── application-prod.yml      profile `prod`: no API docs, no SQL logging
 └── db/migration/             Flyway SQL migrations (V1__…, V2__…)
 src/test/java/...             tests mirror the main tree
 ```
