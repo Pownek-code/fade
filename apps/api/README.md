@@ -27,6 +27,8 @@ Always use `./gradlew` (the wrapper), not a globally installed `gradle`: the wra
 
 | Endpoint | Purpose |
 |---|---|
+| `POST /api/waitlist` | Join the waitlist: `{"email":"a@b.com"}` → `201 {"position":42}` (new), `200` (already there), `400` Problem Details (invalid) |
+| `GET /api/waitlist/count` | `{"count":42}` |
 | `GET /api/ping` | Example endpoint: `{"message":"pong","time":"..."}` |
 | `GET /actuator/health` | Health check (`UP` / `DOWN`), used by Docker, load balancers and Kubernetes |
 | `GET /actuator/health/liveness`, `/readiness` | Kubernetes probes (M9) |
@@ -36,7 +38,9 @@ Always use `./gradlew` (the wrapper), not a globally installed `gradle`: the wra
 ```
 src/main/java/com/fade/api/
 ├── FadeApiApplication.java   entry point
-└── ping/                     one package per feature ("package by feature")
+├── ApiExceptionHandler.java  errors → Problem Details (RFC 9457) for every controller
+├── ping/                     one package per feature ("package by feature")
+└── waitlist/                 Controller (HTTP) → Service (rules) → Repository (SQL) → Entry (table)
 src/main/resources/
 ├── application.yml           configuration
 └── db/migration/             Flyway SQL migrations (V1__…, V2__…)
