@@ -1,0 +1,44 @@
+# Local development: `docker compose up --build` starts the whole stack.
+# Compose creates one private network for these services; inside it, each
+# service is reachable by its name (the API reaches the database at `db:5432`).
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      # Dev-only values. Real secrets move to a git-ignored .env in #23.
+      POSTGRES_DB: fade
+      POSTGRES_USER: fade
+      POSTGRES_PASSWORD: fade
+    ports:
+      - "5432:5432" # host:container, so tools on the laptop can connect too
+    volumes:
+      # A named volume lives outside the container's writable layer, so the
+      # data survives `docker compose down` (but not `down -v`).
+      # Postgres 18 images keep their data under /var/lib/postgresql.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # "Running" is not "ready": pg_isready checks Postgres accepts connections.
+      test: ["CMD-SHELL", "pg_isready -U fade -d fade"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./apps/api
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        # Start the API only once the database health check passes.
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
