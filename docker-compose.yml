@@ -41,7 +41,14 @@ services:
         condition: service_healthy
 
   web:
-    build: ./apps/web
+    build:
+      # The repo root, not apps/web: the web app is an npm workspace and needs
+      # the root lockfile and packages/api-client.
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      # Server-side only: the Next.js server calls the API by its service name.
+      API_URL: http://api:8080
     ports:
       - "3000:3000"
     depends_on:

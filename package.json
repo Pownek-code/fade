@@ -1,0 +1,16 @@
+{
+  "name": "fade",
+  "private": true,
+  "description": "npm workspaces root: one install and one lockfile for every JavaScript app and package in the monorepo.",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "generate": "npm run generate --workspace @fade/api-client",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

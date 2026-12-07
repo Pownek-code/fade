@@ -1,0 +1,20 @@
+# Ignore file for apps/web/Dockerfile only. Its build context is the REPO ROOT
+# (it needs the root package.json, the lockfile and packages/), so these paths
+# are relative to the repo root. Docker picks "<Dockerfile>.dockerignore" over
+# a root .dockerignore, so this doesn't affect any other image.
+
+# Start from "nothing", then let in only what the web image needs.
+*
+!package.json
+!package-lock.json
+!apps/web/
+!packages/
+
+# Inside what we let in: no dependencies or build output (the image makes its
+# own), and no local env files (they may hold secrets).
+**/node_modules/
+**/.next/
+**/out/
+**/.env
+**/.env.*
+**/*.md
