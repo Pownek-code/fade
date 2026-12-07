@@ -1,15 +1,19 @@
-# Local development: `docker compose up --build` starts the whole stack.
+# Local development: `cp .env.example .env`, then `docker compose up --build`.
+#
 # Compose creates one private network for these services; inside it, each
 # service is reachable by its name (the API reaches the database at `db:5432`).
+#
+# Every ${VAR} below comes from .env (git-ignored; copy it from .env.example).
+# ${VAR:?message} stops `docker compose up` with that message if VAR is unset,
+# instead of starting containers with empty passwords.
 
 services:
   db:
     image: postgres:18
     environment:
-      # Dev-only values. Real secrets move to a git-ignored .env in #23.
-      POSTGRES_DB: fade
-      POSTGRES_USER: fade
-      POSTGRES_PASSWORD: fade
+      POSTGRES_DB: ${POSTGRES_DB:?set it in .env (cp .env.example .env)}
+      POSTGRES_USER: ${POSTGRES_USER:?set it in .env (cp .env.example .env)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env (cp .env.example .env)}
     ports:
       - "5432:5432" # host:container, so tools on the laptop can connect too
     volumes:
@@ -19,7 +23,8 @@ services:
       - db-data:/var/lib/postgresql
     healthcheck:
       # "Running" is not "ready": pg_isready checks Postgres accepts connections.
-      test: ["CMD-SHELL", "pg_isready -U fade -d fade"]
+      # $$ = a literal $, so the variables are read inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -27,12 +32,11 @@ services:
   api:
     build: ./apps/api
     environment:
-      # `db` is the service name: Compose's DNS resolves it to the db container.
-      DB_URL: jdbc:postgresql://db:5432/fade
-      DB_USERNAME: fade
-      DB_PASSWORD: fade
-      # Loads application-local.yml on top of application.yml (Swagger UI on).
-      SPRING_PROFILES_ACTIVE: local
+      DB_URL: ${DB_URL:?set it in .env (cp .env.example .env)}
+      DB_USERNAME: ${DB_USERNAME:?set it in .env (cp .env.example .env)}
+      DB_PASSWORD: ${DB_PASSWORD:?set it in .env (cp .env.example .env)}
+      # local → loads application-local.yml; prod → application-prod.yml
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
     ports:
       - "8080:8080"
     depends_on:
@@ -48,7 +52,7 @@ services:
       dockerfile: apps/web/Dockerfile
     environment:
       # Server-side only: the Next.js server calls the API by its service name.
-      API_URL: http://api:8080
+      API_URL: ${API_URL:-http://api:8080}
     ports:
       - "3000:3000"
     depends_on:

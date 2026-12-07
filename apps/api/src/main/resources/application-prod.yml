@@ -1,0 +1,20 @@
+# Profile `prod`: loaded on top of application.yml when SPRING_PROFILES_ACTIVE=prod
+# (the server). Everything here is about exposing and logging as little as possible.
+# Most of it is already the default; it is written out so the intent is explicit
+# and a change to application.yml can't silently turn something on in production.
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  # The raw contract (/v3/api-docs) is off too: the web app uses the committed
+  # openapi.json, so nobody needs it from the live server.
+  api-docs:
+    enabled: false
+
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    org.hibernate.SQL: warn

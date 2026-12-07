@@ -27,16 +27,28 @@ Early design. Nothing is built yet. See:
 Only Docker is needed (OrbStack on a Mac).
 
 ```bash
+cp .env.example .env        # once: your local settings (git-ignored)
 docker compose up --build
 ```
 
 | Service | URL |
 |---|---|
-| web (Next.js) | http://localhost:3000 |
-| api (Spring Boot) | http://localhost:8080/api/ping |
-| db (PostgreSQL 18) | `localhost:5432`, database/user/password `fade` |
+| web (Next.js) | http://localhost:3000 — the landing page |
+| api (Spring Boot) | http://localhost:8080/api/waitlist/count, Swagger UI at http://localhost:8080/swagger-ui.html |
+| db (PostgreSQL 18) | `localhost:5432`, database/user/password from `.env` |
 
 `docker compose down` stops everything and keeps the database; `docker compose down -v` also deletes it.
+
+## Configuration
+
+Everything that differs between environments is an **environment variable**, listed with an explanation in [`.env.example`](.env.example). The same Docker images run on a laptop and on the server; only `.env` changes. **No secret is ever committed**: `.env` is git-ignored.
+
+| Variable | Used by |
+|---|---|
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | db |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | api |
+| `SPRING_PROFILES_ACTIVE` | api: `local` (Swagger UI + SQL logging) or `prod` (both off) |
+| `API_URL` | web, server side only |
 
 ## Repository layout
 
