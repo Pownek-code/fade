@@ -1,0 +1,21 @@
+{
+  "name": "@fade/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript types and a typed fetch client generated from the API's OpenAPI contract (apps/api/openapi.json).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../apps/api/openapi.json --output src/schema.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5"
+  }
+}
