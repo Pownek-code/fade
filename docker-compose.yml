@@ -26,6 +26,11 @@ services:
 
   api:
     build: ./apps/api
+    environment:
+      # `db` is the service name: Compose's DNS resolves it to the db container.
+      DB_URL: jdbc:postgresql://db:5432/fade
+      DB_USERNAME: fade
+      DB_PASSWORD: fade
     ports:
       - "8080:8080"
     depends_on:

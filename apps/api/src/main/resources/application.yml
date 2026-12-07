@@ -2,6 +2,23 @@ spring:
   application:
     name: fade-api
 
+  # Where the database is. Only environment variables, never real values here:
+  # the same jar runs on a laptop and on the server with different settings.
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # Hibernate only CHECKS that the tables match the entities and refuses to
+      # start if not. It never creates or changes tables: only Flyway does.
+      ddl-auto: validate
+    # Don't keep a database session open while the HTTP response is rendered.
+    # Spring Boot enables this by default (and logs a warning); it hides slow
+    # lazy-loading queries in the web layer.
+    open-in-view: false
+
 server:
   port: 8080
 
@@ -13,6 +30,9 @@ management:
         include: health
   endpoint:
     health:
+      # List each component (db, disk…) with its status, but no details
+      # (no versions, paths or connection info).
+      show-components: always
       probes:
         # Adds /actuator/health/liveness and /readiness, used later by Kubernetes.
         enabled: true

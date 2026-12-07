@@ -22,8 +22,20 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 
+    // Database: JPA/Hibernate (ORM) + HikariCP (connection pool) + JDBC.
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    // Flyway runs the SQL migrations in src/main/resources/db/migration at startup.
+    implementation("org.springframework.boot:spring-boot-starter-flyway")
+    implementation("org.flywaydb:flyway-database-postgresql")
+    // The JDBC driver: only needed at runtime, our code never imports it.
+    runtimeOnly("org.postgresql:postgresql")
+
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
+    // Testcontainers: start a real PostgreSQL in Docker for the tests.
+    testImplementation("org.springframework.boot:spring-boot-testcontainers")
+    testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+    testImplementation("org.testcontainers:testcontainers-postgresql")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
