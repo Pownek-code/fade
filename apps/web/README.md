@@ -26,12 +26,18 @@ Then run from `apps/web/` (Node 24, see `.nvmrc`):
 
 ```
 src/app/
-├── layout.tsx   wraps every page (<html>, <body>, metadata)
-├── page.tsx     the "/" page — a Server Component
-└── counter.tsx  a Client Component ("use client") — runs in the browser
+├── layout.tsx         wraps every page (<html>, <body>, metadata, viewport), loads globals.css
+├── globals.css        colour tokens (light/dark) and base styles — the only global CSS
+├── page.tsx           the landing page "/" — a Server Component (fetches the count)
+├── page.module.css    its styles (CSS Module: class names are scoped to this file)
+├── waitlist-form.tsx  the form — a Client Component ("use client")
+├── actions.ts         the `join` Server Action ("use server") the form calls
+└── honeypot.ts        name of the hidden anti-bot field
 src/lib/
-└── api.ts       server-only access to the API through @fade/api-client
+└── api.ts             server-only access to the API through @fade/api-client
 ```
+
+The browser never calls the API: the form calls a **Server Action**, which runs on the Next.js server and calls the API at `API_URL`.
 
 The API is called **only** through `@fade/api-client` (`packages/api-client`), whose types are generated from the API's OpenAPI contract. See its README for how to regenerate them.
 
