@@ -30,3 +30,8 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+// A fixed jar name, so the Dockerfile doesn't depend on the version number.
+tasks.bootJar {
+    archiveFileName = "app.jar"
+}

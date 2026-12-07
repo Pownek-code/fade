@@ -22,6 +22,22 @@ Early design. Nothing is built yet. See:
   - [0004 — Java 21 + Spring Boot backend](docs/adr/0004-backend-java-spring-boot.md)
   - [0005 — PostgreSQL database](docs/adr/0005-database-postgresql.md)
 
+## Run it locally
+
+Only Docker is needed (OrbStack on a Mac).
+
+```bash
+docker compose up --build
+```
+
+| Service | URL |
+|---|---|
+| web (Next.js) | http://localhost:3000 |
+| api (Spring Boot) | http://localhost:8080/api/ping |
+| db (PostgreSQL 18) | `localhost:5432`, database/user/password `fade` |
+
+`docker compose down` stops everything and keeps the database; `docker compose down -v` also deletes it.
+
 ## Repository layout
 
 ```
