@@ -21,6 +21,8 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    // Bean Validation (Hibernate Validator): @NotBlank, @Email… checked by @Valid.
+    implementation("org.springframework.boot:spring-boot-starter-validation")
 
     // Database: JPA/Hibernate (ORM) + HikariCP (connection pool) + JDBC.
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
