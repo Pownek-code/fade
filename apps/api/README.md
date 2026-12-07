@@ -11,8 +11,15 @@ Run from `apps/api/`:
 | `./gradlew test` | Compile and run all tests (needs Docker running: Testcontainers starts a real PostgreSQL) |
 | `./gradlew bootRun` | Start the API on http://localhost:8080 (needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, e.g. with `docker compose up db` running: `DB_URL=jdbc:postgresql://localhost:5432/fade DB_USERNAME=fade DB_PASSWORD=fade ./gradlew bootRun`) |
 | `./gradlew build` | Tests + build a runnable jar in `build/libs/` |
+| `./gradlew exportOpenApi` | Regenerate the API contract `openapi.json` after changing an endpoint or a request/response record; commit it |
 
 Usually it's simpler to run everything with `docker compose up --build` from the repo root.
+
+## API contract (OpenAPI)
+
+- `openapi.json` is the **contract** of this API, generated from the code by springdoc. It's committed, so every API change shows up in the PR diff.
+- `./gradlew test` fails if `openapi.json` doesn't match the code: run `./gradlew exportOpenApi` and commit the result.
+- Interactive docs: http://localhost:8080/swagger-ui.html, only with the `local` profile (on in `docker compose`).
 
 ## Database
 

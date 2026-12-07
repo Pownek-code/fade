@@ -31,6 +31,8 @@ services:
       DB_URL: jdbc:postgresql://db:5432/fade
       DB_USERNAME: fade
       DB_PASSWORD: fade
+      # Loads application-local.yml on top of application.yml (Swagger UI on).
+      SPRING_PROFILES_ACTIVE: local
     ports:
       - "8080:8080"
     depends_on:
