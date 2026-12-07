@@ -22,6 +22,18 @@ spring:
 server:
   port: 8080
 
+springdoc:
+  # Stable, readable contract file: indented, keys in alphabetical order, so a
+  # change in the API shows up as a small, clean diff of openapi.json.
+  writer-with-default-pretty-printer: true
+  writer-with-order-by-keys: true
+  # Only describe our own endpoints, not actuator's.
+  paths-to-match: /api/**
+  swagger-ui:
+    # The interactive docs page is off by default and turned on by the `local`
+    # profile (application-local.yml). Never on in production.
+    enabled: false
+
 management:
   endpoints:
     web:

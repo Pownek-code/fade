@@ -1,0 +1,214 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "description" : "Backend of Fade. Every path is under /api.",
+    "title" : "Fade API",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "/"
+  } ],
+  "tags" : [ {
+    "description" : "Join the waitlist and see how many people are waiting.",
+    "name" : "Waitlist"
+  }, {
+    "description" : "Check the API answers.",
+    "name" : "Ping"
+  } ],
+  "paths" : {
+    "/api/ping" : {
+      "get" : {
+        "operationId" : "ping",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PingResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Answers pong with the server time",
+        "tags" : [ "Ping" ]
+      }
+    },
+    "/api/waitlist" : {
+      "post" : {
+        "description" : "Adds the email (trimmed and lower-cased) and returns its position. Joining again with the same email changes nothing and returns the same position.",
+        "operationId" : "joinWaitlist",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JoinRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PositionResponse"
+                }
+              }
+            },
+            "description" : "Email already on the waitlist (nothing added)"
+          },
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PositionResponse"
+                }
+              }
+            },
+            "description" : "New email added to the waitlist"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description" : "Invalid, missing or malformed email"
+          }
+        },
+        "summary" : "Join the waitlist",
+        "tags" : [ "Waitlist" ]
+      }
+    },
+    "/api/waitlist/count" : {
+      "get" : {
+        "operationId" : "countWaitlist",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CountResponse"
+                }
+              }
+            },
+            "description" : "The number of emails on the waitlist"
+          }
+        },
+        "summary" : "How many people are waiting",
+        "tags" : [ "Waitlist" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "CountResponse" : {
+        "type" : "object",
+        "description" : "Size of the waitlist",
+        "properties" : {
+          "count" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Number of emails on the waitlist",
+            "example" : 1204
+          }
+        },
+        "required" : [ "count" ]
+      },
+      "FieldError" : {
+        "type" : "object",
+        "properties" : {
+          "field" : {
+            "type" : "string",
+            "example" : "email"
+          },
+          "message" : {
+            "type" : "string",
+            "example" : "must be a well-formed email address"
+          }
+        },
+        "required" : [ "field", "message" ]
+      },
+      "JoinRequest" : {
+        "type" : "object",
+        "description" : "Who wants to join",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "description" : "Email address; trimmed and lower-cased by the server",
+            "example" : "you@example.com",
+            "maxLength" : 254,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "email" ]
+      },
+      "PingResponse" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PositionResponse" : {
+        "type" : "object",
+        "description" : "Where this email is on the waitlist",
+        "properties" : {
+          "position" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "1 = first person who joined",
+            "example" : 42
+          }
+        },
+        "required" : [ "position" ]
+      },
+      "Problem" : {
+        "type" : "object",
+        "description" : "Error response (RFC 9457 Problem Details)",
+        "properties" : {
+          "detail" : {
+            "type" : "string",
+            "example" : "One or more fields are invalid."
+          },
+          "errors" : {
+            "type" : "array",
+            "description" : "Present on validation errors: which fields are wrong",
+            "items" : {
+              "$ref" : "#/components/schemas/FieldError"
+            }
+          },
+          "instance" : {
+            "type" : "string",
+            "example" : "/api/waitlist"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32",
+            "example" : 400
+          },
+          "title" : {
+            "type" : "string",
+            "example" : "Invalid request"
+          },
+          "type" : {
+            "type" : "string",
+            "description" : "Error type URI; absent means about:blank"
+          }
+        },
+        "required" : [ "status", "title" ]
+      }
+    }
+  }
+}

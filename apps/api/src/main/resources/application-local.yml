@@ -1,0 +1,7 @@
+# Profile `local`: loaded on top of application.yml when SPRING_PROFILES_ACTIVE=local
+# (docker-compose.yml sets it). Developer conveniences that must never be on in production.
+
+springdoc:
+  swagger-ui:
+    # Interactive API docs at http://localhost:8080/swagger-ui.html
+    enabled: true
