@@ -21,6 +21,7 @@ Early design. Nothing is built yet. See:
   - [0003 — Next.js + TypeScript frontend](docs/adr/0003-frontend-nextjs.md)
   - [0004 — Java 21 + Spring Boot backend](docs/adr/0004-backend-java-spring-boot.md)
   - [0005 — PostgreSQL database](docs/adr/0005-database-postgresql.md)
+  - [0006 — Plain Java API before Spring](docs/adr/0006-plain-java-api-first.md)
 
 ## Repository layout
 
