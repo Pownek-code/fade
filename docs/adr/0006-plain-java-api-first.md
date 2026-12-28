@@ -59,3 +59,4 @@ Rules for the plain version:
 - The plain API must not be exposed to the internet. It runs locally and in tests only.
 - Docker Compose work (#7) can continue in parallel; the plain API gets its own Dockerfile in stage 10.
 - When the Spring work restarts, each Spring feature is introduced by pointing at the plain class it replaces.
+- The architecture of the plain server (layers, threads, errors, packages) is in [PLAIN-ARCHITECTURE.md](../PLAIN-ARCHITECTURE.md).
